@@ -38,24 +38,22 @@
         <button id="stop-button" style="display:none;">Parar Música</button>
     </div>
 
-    <audio id="audio-player" src="garota_ipanema.mp3" loop></audio>
+    <audio id="audio-player" src="garota_ipanema.mp3" loop style="display:none;"></audio>
     
 <script>
     const audioPlayer = document.getElementById('audio-player');
     const playButton = document.getElementById('play-button');
     const stopButton = document.getElementById('stop-button');
 
-    // Ação para o botão de Tocar
     playButton.addEventListener('click', function() {
         audioPlayer.play();
         playButton.style.display = 'none';
         stopButton.style.display = 'block';
     });
 
-    // Ação para o botão de Parar
     stopButton.addEventListener('click', function() {
         audioPlayer.pause();
-        audioPlayer.currentTime = 0; // Opcional: Volta a música para o início
+        audioPlayer.currentTime = 0;
         stopButton.style.display = 'none';
         playButton.style.display = 'block';
     });
