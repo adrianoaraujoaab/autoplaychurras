@@ -1,3 +1,39 @@
-<div class="audio-player" style="margin: 20px;">
-    <audio src="garota_ipanema.mp3" autoplay loop controls></audio>
-</div>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reprodutor de Áudio</title>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            background-color: transparent;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="background-audio" src="garota_ipanema.mp3" loop controls></audio>
+    
+<script>
+    // Encontra o player de áudio
+    const audioPlayer = document.getElementById('background-audio');
+
+    // Função que inicia a música e remove os "ouvintes"
+    function startAudio() {
+        audioPlayer.play();
+        // Remove os eventos para que não toquem novamente
+        document.removeEventListener('click', startAudio);
+        document.removeEventListener('scroll', startAudio);
+    }
+    
+    // Adiciona os ouvintes para 'clique' e 'rolagem'
+    document.addEventListener('click', startAudio);
+    document.addEventListener('scroll', startAudio);
+</script>
+
+</body>
+</html>
