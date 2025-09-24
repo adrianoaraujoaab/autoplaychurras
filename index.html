@@ -9,30 +9,49 @@
             margin: 0;
             padding: 0;
             background-color: transparent;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
             width: 100%;
             height: 100%;
+        }
+        #play-button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background-color: #f0f0f0;
+        }
+        #audio-controls {
+            margin-top: 10px;
         }
     </style>
 </head>
 <body>
 
-    <audio id="background-audio" src="garota_ipanema.mp3" loop controls></audio>
+    <div id="reprodutor">
+        <button id="play-button">Tocar Música</button>
+        <audio id="background-audio" src="garota_ipanema.mp3" loop></audio>
+        <div id="audio-controls" style="display:none;">
+            <p>Música tocando:</p>
+            <audio id="background-audio-visible" src="garota_ipanema.mp3" loop controls></audio>
+        </div>
+    </div>
     
 <script>
-    // Encontra o player de áudio
-    const audioPlayer = document.getElementById('background-audio');
+    const audioPlayer = document.getElementById('background-audio-visible');
+    const playButton = document.getElementById('play-button');
+    const audioControls = document.getElementById('audio-controls');
 
-    // Função que inicia a música e remove os "ouvintes"
-    function startAudio() {
+    playButton.addEventListener('click', function() {
         audioPlayer.play();
-        // Remove os eventos para que não toquem novamente
-        document.removeEventListener('click', startAudio);
-        document.removeEventListener('scroll', startAudio);
-    }
-    
-    // Adiciona os ouvintes para 'clique' e 'rolagem'
-    document.addEventListener('click', startAudio);
-    document.addEventListener('scroll', startAudio);
+        playButton.style.display = 'none';
+        audioControls.style.display = 'block';
+    });
 </script>
 
 </body>
