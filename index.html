@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reprodutor de Áudio</title>
+    <title>Reprodutor Minimalista</title>
     <style>
         html, body {
             margin: 0;
@@ -14,11 +14,14 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            flex-direction: column;
             width: 100%;
             height: 100%;
         }
-        #play-button {
+        .audio-container {
+            display: flex;
+            gap: 10px;
+        }
+        .audio-container button {
             padding: 10px 20px;
             font-size: 16px;
             cursor: pointer;
@@ -26,31 +29,35 @@
             border-radius: 5px;
             background-color: #f0f0f0;
         }
-        #audio-controls {
-            margin-top: 10px;
-        }
     </style>
 </head>
 <body>
 
-    <div id="reprodutor">
+    <div class="audio-container">
         <button id="play-button">Tocar Música</button>
-        <audio id="background-audio" src="garota_ipanema.mp3" loop></audio>
-        <div id="audio-controls" style="display:none;">
-            <p>Música tocando:</p>
-            <audio id="background-audio-visible" src="garota_ipanema.mp3" loop controls></audio>
-        </div>
+        <button id="stop-button" style="display:none;">Parar Música</button>
     </div>
+
+    <audio id="audio-player" src="garota_ipanema.mp3" loop></audio>
     
 <script>
-    const audioPlayer = document.getElementById('background-audio-visible');
+    const audioPlayer = document.getElementById('audio-player');
     const playButton = document.getElementById('play-button');
-    const audioControls = document.getElementById('audio-controls');
+    const stopButton = document.getElementById('stop-button');
 
+    // Ação para o botão de Tocar
     playButton.addEventListener('click', function() {
         audioPlayer.play();
         playButton.style.display = 'none';
-        audioControls.style.display = 'block';
+        stopButton.style.display = 'block';
+    });
+
+    // Ação para o botão de Parar
+    stopButton.addEventListener('click', function() {
+        audioPlayer.pause();
+        audioPlayer.currentTime = 0; // Opcional: Volta a música para o início
+        stopButton.style.display = 'none';
+        playButton.style.display = 'block';
     });
 </script>
 
